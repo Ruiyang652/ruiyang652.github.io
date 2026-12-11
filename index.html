@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Koh Rui Yang — cybersecurity & digital forensics student at Temasek Polytechnic. CTF competitor, security tool builder.">
 <title>Koh Rui Yang — Cybersecurity</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0f17">
+<!-- Link previews (WhatsApp, LinkedIn, Telegram, X) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruiyang652.github.io/">
+<meta property="og:title" content="Koh Rui Yang — Cybersecurity &amp; Digital Forensics">
+<meta property="og:description" content="Final-year Temasek Polytechnic student. Top 2% TryHackMe, 4th in Singapore at AWS + SANS CTF, Singapore Cyber Conquest 2026 finalist.">
+<meta property="og:image" content="https://ruiyang652.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koh Rui Yang portfolio card with team photo from RSN Hackathon 2025">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,288 +33,278 @@
     --accent:   #4f8ef7;
     --accent2:  #7eb8f7;
     --green:    #3dd68c;
+    --gold:     #f5c542;
+    --red:      #ef4444;
     --text:     #e2e8f0;
-    --muted:    #7a8aa0;
-    --mono:     'JetBrains Mono', monospace;
-    --sans:     'Inter', sans-serif;
+    --muted:    #8193ab;
+    --mono:     'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --sans:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --radius:   8px;
   }
 
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     line-height: 1.6;
     font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
   /* ── NAV ── */
   nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2.5rem;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.25rem;
     background: rgba(10,14,23,0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.05em;
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 0.05em; text-decoration: none; white-space: nowrap;
   }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
   .nav-links a {
     font-size: 13px; color: var(--muted); text-decoration: none;
-    font-family: var(--mono);
-    transition: color 0.2s;
+    font-family: var(--mono); transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
+  .nav-toggle {
+    display: none; background: none; border: 1px solid var(--border);
+    color: var(--text); font-family: var(--mono); font-size: 12px;
+    padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .nav-toggle { display: inline-block; }
+    .nav-links {
+      position: absolute; top: 56px; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 0.9rem 1.25rem; border-top: 1px solid var(--border); }
+  }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+  section { padding: 5rem 0; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 auto; max-width: 960px; }
+
+  .section-label {
+    font-family: var(--mono); font-size: 11px; color: var(--green);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2.2rem; }
 
   /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 0 2.5rem;
-    max-width: 860px;
-    margin: 0 auto;
-  }
+  #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 56px; }
+  .hero-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
   .hero-eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--green);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 1.2rem;
+    font-family: var(--mono); font-size: 12px; color: var(--green);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.2rem;
   }
   .hero-eyebrow::before { content: '> '; opacity: 0.5; }
   h1 {
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.2rem;
+    font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 600;
+    line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.2rem;
   }
   h1 span { color: var(--accent); }
-  .hero-sub {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 2.4rem;
-    line-height: 1.7;
-  }
-  .hero-badges {
-    display: flex; flex-wrap: wrap; gap: 0.6rem;
-    margin-bottom: 2.4rem;
-  }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin-bottom: 2rem; line-height: 1.7; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
   .badge {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent2);
-    background: var(--bg3);
+    padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: 4px;
+    font-family: var(--mono); font-size: 11px; color: var(--accent2); background: var(--bg3);
   }
   .badge.green { color: var(--green); border-color: rgba(61,214,140,0.25); background: rgba(61,214,140,0.05); }
+  .badge.gold  { color: var(--gold);  border-color: rgba(245,197,66,0.3);  background: rgba(245,197,66,0.06); }
   .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
   .btn {
-    padding: 0.65rem 1.4rem;
-    border-radius: 5px;
-    font-size: 13px;
-    font-family: var(--mono);
-    text-decoration: none;
-    transition: all 0.2s;
-    cursor: pointer;
-    border: none;
+    padding: 0.65rem 1.4rem; border-radius: 5px; font-size: 13px;
+    font-family: var(--mono); text-decoration: none; transition: all 0.2s;
+    cursor: pointer; border: 1px solid transparent; display: inline-block;
   }
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-  }
-  .btn-primary:hover { background: var(--accent2); }
-  .btn-outline {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent2); color: #0a0e17; }
+  .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
   .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* ── SECTIONS ── */
-  section {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 5rem 2.5rem;
+  .hero-photo {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg2);
+    box-shadow: 0 0 60px rgba(79,142,247,0.12);
+    cursor: zoom-in;
   }
-  .section-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--green);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+  .hero-photo img { width: 100%; height: auto; }
+  .me-marker {
+    position: absolute; left: 51%; top: 3%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 11px; font-weight: 600; color: #0a0e17;
+    background: var(--green); padding: 0.2rem 0.55rem; border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4); pointer-events: none;
   }
-  h2 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 2.5rem;
-    color: var(--text);
-  }
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0 2.5rem;
+  .hero-photo figcaption {
+    padding: 0.65rem 0.9rem; background: var(--bg2); border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
   }
 
-  /* ── STATS ROW ── */
+  /* ── STATS ── */
+  .about-text { max-width: 760px; margin-bottom: 2rem; }
+  .about-text p { color: var(--muted); font-size: 15.5px; line-height: 1.75; margin-bottom: 1rem; }
+  .about-text p:last-child { color: var(--text); margin-bottom: 0; }
   .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 3rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
   }
-  .stat {
-    background: var(--bg2);
-    padding: 1.5rem;
-    text-align: center;
-  }
-  .stat-val {
-    font-family: var(--mono);
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--accent);
-    display: block;
-  }
-  .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 0.3rem;
-  }
+  .stat { background: var(--bg2); padding: 1.5rem; text-align: center; }
+  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat-val { font-family: var(--mono); font-size: 1.8rem; font-weight: 600; color: var(--accent); display: block; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem; }
 
-  /* ── COMPETITIONS ── */
+  /* ── ACHIEVEMENTS ── */
   .comp-list { display: flex; flex-direction: column; gap: 1rem; }
   .comp-card {
-    display: flex; align-items: flex-start; gap: 1.2rem;
-    padding: 1.2rem 1.4rem;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.2rem 1.4rem;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
     transition: border-color 0.2s;
   }
   .comp-card:hover { border-color: var(--accent); }
-  .comp-rank {
-    font-family: var(--mono);
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--accent);
-    min-width: 2.5rem;
-    padding-top: 0.1rem;
-  }
-  .comp-rank.gold { color: #f5c542; }
+  .comp-rank { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; color: var(--accent); min-width: 3rem; padding-top: 0.1rem; }
+  .comp-rank.gold { color: var(--gold); }
   .comp-rank.green { color: var(--green); }
-  .comp-info { flex: 1; }
-  .comp-title {
-    font-weight: 500;
-    font-size: 0.95rem;
-    margin-bottom: 0.2rem;
-  }
+  .comp-info { flex: 1; min-width: 0; }
+  .comp-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.2rem; }
   .comp-desc { font-size: 0.85rem; color: var(--muted); }
   .comp-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    white-space: nowrap;
-    align-self: flex-start;
-    margin-top: 0.2rem;
+    display: inline-block; font-family: var(--mono); font-size: 10px; padding: 0.15rem 0.5rem; border-radius: 3px;
+    background: var(--bg3); border: 1px solid var(--border); color: var(--muted);
+    white-space: nowrap; margin-top: 0.6rem;
   }
+  .comp-cert {
+    flex: 0 0 150px; display: flex; flex-direction: column; gap: 0.35rem;
+    background: none; border: none; padding: 0; cursor: zoom-in; color: var(--muted);
+    font-family: var(--mono); font-size: 10px; text-align: center;
+  }
+  .comp-cert img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #05080f;
+    border: 1px solid var(--border); border-radius: 5px; transition: border-color 0.2s;
+  }
+  .comp-cert:hover img { border-color: var(--accent); }
+  .comp-cert:hover span { color: var(--accent2); }
+  .featured-btn { margin-top: 0.9rem; font-size: 12px; padding: 0.45rem 1rem; }
+
+  /* featured (new) wins */
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+  @media (max-width: 680px) { .featured { grid-template-columns: 1fr; } }
+  .featured-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .featured-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; cursor: zoom-in; background: #05080f; }
+  .featured-card.square img { aspect-ratio: 1 / 1; object-fit: contain; padding: 1rem; }
+  .featured-body { padding: 1rem 1.2rem 1.3rem; }
+  .featured-body h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+  .featured-body p { font-size: 0.85rem; color: var(--muted); }
+  .new-pill {
+    display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--gold);
+    border: 1px solid rgba(245,197,66,0.35); border-radius: 3px; padding: 0.1rem 0.45rem; margin-bottom: 0.5rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-card {
+    padding: 1.6rem; background: var(--bg2); border: 1px solid var(--border);
+    border-left: 3px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .exp-role { font-size: 1.1rem; font-weight: 600; }
+  .exp-org { font-size: 0.9rem; color: var(--accent2); margin-top: 0.15rem; }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; padding-top: 0.3rem; }
+  .exp-summary { font-size: 0.88rem; color: var(--muted); margin-top: 0.9rem; line-height: 1.65; }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.2rem; }
+  .cert {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cert img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #05080f;
+    border-bottom: 1px solid var(--border); cursor: zoom-in;
+  }
+  .cert-body { padding: 1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .cert-issuer { font-family: var(--mono); font-size: 10px; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; }
+  .cert-name { font-weight: 600; font-size: 0.95rem; }
+  .cert-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
   /* ── PROJECTS ── */
   .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .project-grid { grid-template-columns: 1fr; } }
   .project-card {
-    padding: 1.5rem;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    padding: 1.5rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
     transition: border-color 0.2s, transform 0.2s;
   }
   .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .project-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--green);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.6rem;
-  }
-  .project-title {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-  }
+  .project-tag { font-family: var(--mono); font-size: 10px; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .project-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
   .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-  .project-stack {
-    display: flex; flex-wrap: wrap; gap: 0.4rem;
-    margin-top: 1rem;
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .project-card { display: flex; flex-direction: column; }
+  .project-wide { grid-column: 1 / -1; }
+  .project-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 0.4rem; }
+  @media (max-width: 760px) { .project-split { grid-template-columns: 1fr; gap: 0.6rem; } }
+  .project-subhead {
+    font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-top: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
   }
+  .project-features { list-style: none; margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  .project-features li { position: relative; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+  .project-features li::before { content: '›'; position: absolute; left: 0; color: var(--green); font-family: var(--mono); }
+  .project-features strong { color: var(--text); font-weight: 500; }
+  .project-role { margin-top: 1rem; font-size: 0.85rem; color: var(--text); }
+  .project-role span {
+    font-family: var(--mono); font-size: 10px; color: var(--green); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-right: 0.5rem;
+  }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 1.2rem; }
+  .project-links .btn { font-size: 12px; padding: 0.45rem 1rem; }
+  .comp-link { display: inline-block; margin-left: 0.6rem; font-family: var(--mono); font-size: 11px; color: var(--accent2); text-decoration: none; }
+  .comp-link:hover { text-decoration: underline; }
   .tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 0.2rem 0.5rem;
-    border-radius: 3px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--accent2);
+    font-family: var(--mono); font-size: 10px; padding: 0.2rem 0.5rem; border-radius: 3px;
+    background: var(--bg3); border: 1px solid var(--border); color: var(--accent2);
   }
 
   /* ── SKILLS ── */
   .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
-  .skill-group { }
+  @media (max-width: 680px) { .skills-grid { grid-template-columns: 1fr; } }
   .skill-group-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
   }
+  .skill-group-wide { grid-column: 1 / -1; }
   .skill-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .skill-item {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--text);
+    font-family: var(--mono); font-size: 11px; padding: 0.25rem 0.6rem; border-radius: 4px;
+    background: var(--bg3); border: 1px solid var(--border);
   }
 
   /* ── EDUCATION ── */
   .edu-list { display: flex; flex-direction: column; gap: 1.2rem; }
   .edu-card {
-    padding: 1.2rem 1.4rem;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem; background: var(--bg2); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
   }
   .edu-school { font-weight: 600; font-size: 0.95rem; }
   .edu-degree { font-size: 0.88rem; color: var(--accent2); margin: 0.2rem 0; }
@@ -307,166 +314,281 @@
   /* ── CONTACT ── */
   .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
   .contact-card {
-    display: flex; align-items: center; gap: 1rem;
-    padding: 1.1rem 1.3rem;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--text);
-    transition: border-color 0.2s;
+    display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+    text-decoration: none; transition: border-color 0.2s;
   }
   .contact-card:hover { border-color: var(--accent); }
   .contact-icon { font-size: 1.3rem; }
   .contact-label { font-size: 11px; color: var(--muted); margin-bottom: 0.1rem; font-family: var(--mono); }
-  .contact-val { font-size: 0.88rem; font-weight: 500; }
+  .contact-val { font-size: 0.88rem; font-weight: 500; word-break: break-word; }
 
-  /* ── FOOTER ── */
   footer {
-    text-align: center;
-    padding: 2rem;
-    border-top: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
+    text-align: center; padding: 2rem 1.25rem; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
   }
 
-  /* ── SCROLL ANIMATIONS ── */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+  /* ── LIGHTBOX ── */
+  dialog.lightbox {
+    border: none; padding: 0; background: transparent; max-width: 95vw; max-height: 92vh;
   }
+  dialog.lightbox::backdrop { background: rgba(3,5,10,0.85); }
+  dialog.lightbox img { max-width: 95vw; max-height: 88vh; border-radius: var(--radius); }
+  dialog.lightbox button {
+    position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg3); color: var(--text); border: 1px solid var(--border); cursor: pointer; font-size: 18px;
+  }
+
+  /* ── MOTION ── */
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-  /* ── TERMINAL CURSOR ── */
-  .cursor::after {
-    content: '|';
-    animation: blink 1s step-end infinite;
-    color: var(--green);
-    margin-left: 2px;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade-up { opacity: 1; transform: none; transition: none; }
   }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 420px; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 3.5rem 0; }
+    h2 { font-size: 1.45rem; margin-bottom: 1.6rem; }
+    .comp-card { flex-direction: column; gap: 0.6rem; }
+    .comp-cert { flex-basis: auto; width: 100%; max-width: 260px; }
+    .stat-val { font-size: 1.4rem; }
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <span class="nav-logo">ruiyang@portfolio:~$</span>
-  <ul class="nav-links">
+  <a href="#hero" class="nav-logo">ruiyang@portfolio:~$</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">menu</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">about</a></li>
-    <li><a href="#competitions">competitions</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#achievements">achievements</a></li>
+    <li><a href="#certifications">certs</a></li>
     <li><a href="#projects">projects</a></li>
     <li><a href="#skills">skills</a></li>
+    <li><a href="#education">education</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
-<section id="hero">
-  <p class="hero-eyebrow">cybersecurity & digital forensics</p>
-  <h1>Koh<br><span>Rui Yang</span></h1>
-  <p class="hero-sub">Final-year student at Temasek Polytechnic. I break things to understand them, compete in CTFs, and build security tools.</p>
-  <div class="hero-badges">
-    <span class="badge green">▲ Top 2% Global — TryHackMe</span>
-    <span class="badge">🏆 4th in Singapore — AWS + SANS CTF</span>
-    <span class="badge">🥈 RSN Hackathon 2025 — S$2,000</span>
+<header id="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="hero-eyebrow">cybersecurity &amp; digital forensics</p>
+      <h1>Koh<br><span>Rui Yang</span></h1>
+      <p class="hero-sub">Final-year (Year 3) Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic. I break things to understand them (always in authorised labs and CTF competitions) and build tools that defend against attacks.</p>
+      <div class="hero-badges">
+        <span class="badge green">▲ Top 2% Global — TryHackMe</span>
+        <span class="badge gold">🏆 4th in Singapore — AWS + SANS CTF</span>
+        <span class="badge">🥈 RSN Hackathon 2025 — S$2,000</span>
+        <span class="badge gold">✦ SCC 2026 Finalist</span>
+        <span class="badge green">● Desktop Engineer Intern — NCS</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#achievements" class="btn btn-primary">View Achievements</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <figure class="hero-photo" role="button" tabindex="0" data-lightbox="assets/rsn-hackathon-2025-team.webp" aria-label="Open photo of Team Primby at the RSN hackathon">
+      <img src="assets/rsn-hackathon-2025-team.webp" alt="Koh Rui Yang, centre, with Team Primby holding 2nd place certificates at the RSN 'A Day in the Navy' Hackathon 2025" width="1686" height="1337" loading="eager">
+      <span class="me-marker" aria-hidden="true">me ▾</span>
+      <figcaption>Me (centre) with Team Primby · 2nd place, RSN Hackathon 2025</figcaption>
+    </figure>
   </div>
-  <div class="hero-cta">
-    <a href="#competitions" class="btn btn-primary">View Achievements</a>
-    <a href="#contact" class="btn btn-outline">Contact Me</a>
-  </div>
-</section>
+</header>
 
 <hr class="divider">
 
 <!-- ABOUT / STATS -->
 <section id="about" class="fade-up">
-  <p class="section-label">// overview</p>
-  <h2>At a glance</h2>
-  <div class="stats">
-    <div class="stat">
-      <span class="stat-val">Top 2%</span>
-      <span class="stat-label">TryHackMe Global</span>
+  <div class="wrap">
+    <p class="section-label">// whoami</p>
+    <h2>About me</h2>
+    <div class="about-text">
+      <p>I'm a final-year Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic, and I learn best by doing. Most of what I know about attacks comes from competing: placing 4th in Singapore at the AWS + SANS CTF (solo), reaching the Singapore Cyber Conquest 2026 finals, and ranking in the top 2% on TryHackMe. Most of what I know about defence comes from building. For my final year project, I wrote the packet-analysis engine, threat scoring and incident reports for a hybrid intrusion detection system, and spent a lot of that time cutting false alarms, because an alert nobody trusts is useless.</p>
+      <p>My internship at NCS showed me the other side of security: patching, BitLocker and helping real users keep their devices running. Hackathons taught me to build fast in a team. Outside cybersecurity, I build things like a Premier League match predictor, because I enjoy finding patterns in data.</p>
+      <p>At university, I want to go deeper into the theory behind what I've been doing hands-on, such as networks, systems and data, and keep building things that solve real problems.</p>
     </div>
-    <div class="stat">
-      <span class="stat-val">#4</span>
-      <span class="stat-label">Singapore CTF Ranking</span>
-    </div>
-    <div class="stat">
-      <span class="stat-val">5+</span>
-      <span class="stat-label">CTF Competitions</span>
-    </div>
-    <div class="stat">
-      <span class="stat-val">S$2K</span>
-      <span class="stat-label">Hackathon Prize</span>
+    <div class="stats">
+      <div class="stat"><span class="stat-val">Top 2%</span><span class="stat-label">TryHackMe Global</span></div>
+      <div class="stat"><span class="stat-val">#4</span><span class="stat-label">Singapore CTF Ranking</span></div>
+      <div class="stat"><span class="stat-val">6</span><span class="stat-label">CTF Competitions</span></div>
+      <div class="stat"><span class="stat-val">S$2K</span><span class="stat-label">Hackathon Prize</span></div>
     </div>
   </div>
 </section>
 
 <hr class="divider">
 
-<!-- COMPETITIONS -->
-<section id="competitions" class="fade-up">
-  <p class="section-label">// achievements</p>
-  <h2>Competitions & Awards</h2>
-  <div class="comp-list">
-    <div class="comp-card">
-      <span class="comp-rank gold">#4</span>
-      <div class="comp-info">
-        <p class="comp-title">AWS + SANS CTF — 4th Place in Singapore</p>
-        <p class="comp-desc">Combined cloud security and cybersecurity challenge. Competed solo against top students and professionals nationwide.</p>
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-up">
+  <div class="wrap">
+    <p class="section-label">// experience</p>
+    <h2>Work Experience</h2>
+    <article class="exp-card">
+      <div class="exp-head">
+        <div>
+          <h3 class="exp-role">Desktop Engineer Intern</h3>
+          <p class="exp-org">NCS · Student Internship Programme</p>
+        </div>
+        <span class="exp-date">Sep 2026 – Feb 2027</span>
       </div>
-      <span class="comp-tag">Solo</span>
+      <p class="exp-summary">Placed at a Singapore school under SSOE2, NCS's ICT managed-services programme for MOE schools, supporting teachers, staff and students on school laptops, networks and classroom equipment.</p>
+      <ul class="project-features">
+        <li><strong>Patching &amp; software:</strong> kept school laptops up to date by troubleshooting failed Windows updates and software installs through Microsoft Configuration Manager (SCCM) and Software Center, moving from service restarts to deeper fixes when simple ones failed.</li>
+        <li><strong>Device security:</strong> supported BitLocker recovery and PIN resets through the service desk, and used LAPS to retrieve unique local admin passwords for installs that needed extra privileges.</li>
+        <li><strong>End-user support:</strong> resolved Outlook mailbox, printer, projector and visualiser issues, including handling a printer fault on my own while the full-time engineers were away.</li>
+        <li><strong>Exam &amp; network support:</strong> prepared laptops for exams and supported students on the Student Learning Space (SLS), and traced network faults from wall faceplate to switch port.</li>
+        <li><strong>Process improvement:</strong> designed a digital ICT equipment-loan process for the ICT manager, from flowchart to a prototype form with a Power Automate flow that emails staff when a new loan is logged.</li>
+      </ul>
+      <div class="project-stack">
+        <span class="tag">SCCM / Software Center</span><span class="tag">BitLocker</span><span class="tag">LAPS</span>
+        <span class="tag">Windows troubleshooting</span><span class="tag">Power Automate</span><span class="tag">Service desk tickets</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="fade-up">
+  <div class="wrap">
+    <p class="section-label">// achievements</p>
+    <h2>Competitions &amp; Awards</h2>
+
+    <div class="featured">
+      <figure class="featured-card square">
+        <img src="assets/scc-2026-finalist-badge.jpg" alt="Singapore Cyber Conquest 2026 finalist badge" loading="lazy" data-lightbox="assets/scc-2026-finalist-badge.jpg" role="button" tabindex="0">
+        <figcaption class="featured-body">
+          <span class="new-pill">NEW</span>
+          <h3>Singapore Cyber Conquest 2026 — Finalist</h3>
+          <p>Certificate of Achievement for outstanding performance in SCC 2026 (student category), organised by CSA Singapore and TrendAI. Awarded 14 October 2026.</p>
+          <button type="button" class="btn btn-outline featured-btn" data-lightbox="assets/certs/scc-2026-certificate.jpg" aria-label="View Singapore Cyber Conquest 2026 certificate">view certificate</button>
+        </figcaption>
+      </figure>
+      <figure class="featured-card">
+        <img src="assets/secleaf-q2-ctf-2026.jpg" alt="SecLeaf Q2 CTF 2026 certificate of participation" loading="lazy" data-lightbox="assets/secleaf-q2-ctf-2026.jpg" role="button" tabindex="0">
+        <figcaption class="featured-body">
+          <span class="new-pill">NEW</span>
+          <h3>SecLeaf Q2 CTF 2026 — Top 10%</h3>
+          <p>Competed with team <em>Prompt Kiddies</em>, 23–24 May 2026, placing in the top 10% of all participating teams.</p>
+        </figcaption>
+      </figure>
     </div>
-    <div class="comp-card">
-      <span class="comp-rank green">2%</span>
-      <div class="comp-info">
-        <p class="comp-title">TryHackMe — Top 2% Global</p>
-        <p class="comp-desc">Self-directed learning platform covering networking, Linux, web security, and incident response. Ranked in the top 2% of all users worldwide.</p>
+
+    <p class="cert-hint">Certificates are shown next to the competition they belong to. Click one to view it full size.</p>
+
+    <div class="comp-list">
+      <div class="comp-card">
+        <span class="comp-rank gold">#4</span>
+        <div class="comp-info">
+          <p class="comp-title">AWS + SANS CTF — 4th Place in Singapore</p>
+          <p class="comp-desc">BootUp Capture the Flag, AWS Skills to Jobs CTF (11–13 March 2026). Completed the SANS cyber range with 6,058 points. Competed solo against top students and professionals nationwide.</p>
+          <span class="comp-tag">Solo</span>
+        </div>
+        <button type="button" class="comp-cert" data-lightbox="assets/certs/aws-sans-bootup-ctf.jpg">
+          <img src="assets/certs/aws-sans-bootup-ctf.jpg" alt="AWS Skills to Jobs CTF — SANS BootUp CTF certificate of achievement" loading="lazy">
+          <span>view cert</span>
+        </button>
       </div>
-      <span class="comp-tag">Ongoing</span>
+      <div class="comp-card">
+        <span class="comp-rank green">2%</span>
+        <div class="comp-info">
+          <p class="comp-title">TryHackMe — Top 2% Global</p>
+          <p class="comp-desc">Self-directed learning platform covering networking, Linux, web security, and incident response. Ranked in the top 2% of all users worldwide.</p>
+          <span class="comp-tag">Ongoing</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-rank gold">2nd</span>
+        <div class="comp-info">
+          <p class="comp-title">RSN Hackathon 2025 — 2nd Place &amp; S$2,000</p>
+          <p class="comp-desc">Built a "Day in the Life in the Navy" simulation game. Selected as one of the top 2 teams out of 32 competing teams.</p>
+          <span class="comp-tag">Team</span><a href="#project-rsn" class="comp-link">see project →</a>
+        </div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-rank">–</span>
+        <div class="comp-info">
+          <p class="comp-title">DSTA BrainHack — Cyber Defenders Discovery Camp 2026</p>
+          <p class="comp-desc">Represented Temasek Polytechnic individually in the Defence Science and Technology Agency cybersecurity challenge (Explorer track). Awarded 16 June 2026.</p>
+          <span class="comp-tag">Solo</span>
+        </div>
+        <button type="button" class="comp-cert" data-lightbox="assets/certs/dsta-cddc-2026.jpg">
+          <img src="assets/certs/dsta-cddc-2026.jpg" alt="DSTA BrainHack Cyber Defenders Discovery Camp certificate of participation" loading="lazy">
+          <span>view cert</span>
+        </button>
+      </div>
+      <div class="comp-card">
+        <span class="comp-rank">–</span>
+        <div class="comp-info">
+          <p class="comp-title">CSIT — The InfoSecurity Challenge (TISC) 2026</p>
+          <p class="comp-desc">Took part in the Centre for Strategic Infocomm Technologies' national multi-stage cybersecurity challenge.</p>
+          <span class="comp-tag">Solo</span>
+        </div>
+        <button type="button" class="comp-cert" data-lightbox="assets/certs/csit-tisc-2026.jpg">
+          <img src="assets/certs/csit-tisc-2026.jpg" alt="CSIT The InfoSecurity Challenge 2026 participation certificate" loading="lazy">
+          <span>view cert</span>
+        </button>
+      </div>
+      <div class="comp-card">
+        <span class="comp-rank">–</span>
+        <div class="comp-info">
+          <p class="comp-title">SparkCTF 2.0 — Temasek Polytechnic</p>
+          <p class="comp-desc">Competed as part of a team in Temasek Polytechnic's internal capture-the-flag competition, held 19–20 December 2025.</p>
+          <span class="comp-tag">Group</span>
+        </div>
+        <button type="button" class="comp-cert" data-lightbox="assets/certs/sparkctf-2025.jpg">
+          <img src="assets/certs/sparkctf-2025.jpg" alt="SparkCTF certificate of participation" loading="lazy">
+          <span>view cert</span>
+        </button>
+      </div>
+      <div class="comp-card">
+        <span class="comp-rank">–</span>
+        <div class="comp-info">
+          <p class="comp-title">SCDF x Dell Lifesavers Innovation Challenge 2025</p>
+          <p class="comp-desc">Designed PulseOne — an AI-powered emergency preparedness mobile app for the Singapore Civil Defence Force challenge.</p>
+          <span class="comp-tag">Team</span><a href="#project-scdf" class="comp-link">see project →</a>
+        </div>
+      </div>
     </div>
-    <div class="comp-card">
-      <span class="comp-rank gold">2nd</span>
-      <div class="comp-info">
-        <p class="comp-title">RSN Hackathon 2025 — 2nd Place & S$2,000</p>
-        <p class="comp-desc">Built a "Day in the Life in the Navy" simulation game. Selected as one of the top 2 teams out of 32 competing teams.</p>
-      </div>
-      <span class="comp-tag">Team</span>
-    </div>
-    <div class="comp-card">
-      <span class="comp-rank">10%</span>
-      <div class="comp-info">
-        <p class="comp-title">SecLeaf CTF — Top 10%</p>
-        <p class="comp-desc">Placed in the top 10% of all participating teams in this cybersecurity capture-the-flag competition.</p>
-      </div>
-      <span class="comp-tag">Group</span>
-    </div>
-    <div class="comp-card">
-      <span class="comp-rank">–</span>
-      <div class="comp-info">
-        <p class="comp-title">DSTA CTF</p>
-        <p class="comp-desc">Represented Temasek Polytechnic individually in the Defence Science and Technology Agency cybersecurity challenge.</p>
-      </div>
-      <span class="comp-tag">Solo</span>
-    </div>
-    <div class="comp-card">
-      <span class="comp-rank">–</span>
-      <div class="comp-info">
-        <p class="comp-title">Interpoly CTF</p>
-        <p class="comp-desc">Competed as part of a team representing Temasek Polytechnic in the inter-polytechnic cybersecurity competition.</p>
-      </div>
-      <span class="comp-tag">Group</span>
-    </div>
-    <div class="comp-card">
-      <span class="comp-rank">–</span>
-      <div class="comp-info">
-        <p class="comp-title">SCDF x Dell Lifesavers Innovation Challenge 2025</p>
-        <p class="comp-desc">Designed PulseOne — an AI-powered emergency preparedness mobile app for the Singapore Civil Defence Force challenge.</p>
-      </div>
-      <span class="comp-tag">Team</span>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="fade-up">
+  <div class="wrap">
+    <p class="section-label">// credentials</p>
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <article class="cert">
+        <img src="assets/certs/fortinet-nse1.jpg" alt="Fortinet NSE 1 Certified in Cybersecurity certificate" loading="lazy" data-lightbox="assets/certs/fortinet-nse1.jpg" role="button" tabindex="0">
+        <div class="cert-body">
+          <span class="cert-issuer">Fortinet</span>
+          <span class="cert-name">NSE 1 — Certified in Cybersecurity</span>
+          <span class="cert-meta">22 Oct 2026 · Valid to Nov 2028</span>
+        </div>
+      </article>
+      <article class="cert">
+        <img src="assets/certs/fortinet-nse2.jpg" alt="Fortinet NSE 2 Certified in Cybersecurity certificate" loading="lazy" data-lightbox="assets/certs/fortinet-nse2.jpg" role="button" tabindex="0">
+        <div class="cert-body">
+          <span class="cert-issuer">Fortinet</span>
+          <span class="cert-name">NSE 2 — Certified in Cybersecurity</span>
+          <span class="cert-meta">17 Nov 2026 · Valid to Nov 2028</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -475,29 +597,95 @@
 
 <!-- PROJECTS -->
 <section id="projects" class="fade-up">
-  <p class="section-label">// work</p>
-  <h2>Technical Projects</h2>
-  <div class="project-grid">
-    <div class="project-card">
-      <p class="project-tag">Final Year Project</p>
-      <p class="project-title">Hybrid Intrusion Detection & Prevention System</p>
-      <p class="project-desc">Built a hybrid IDS/IPS combining a Random Forest ML model with a custom rule engine to detect and automatically block live network attacks in real time. Trained and validated on captured network traffic.</p>
-      <div class="project-stack">
-        <span class="tag">Python</span>
-        <span class="tag">Random Forest</span>
-        <span class="tag">Wazuh SIEM</span>
-        <span class="tag">ML</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <p class="project-tag">Network Security Module</p>
-      <p class="project-title">Peer-to-Peer VPN Service</p>
-      <p class="project-desc">Developed a peer-to-peer VPN service in a team using Cisco Packet Tracer, configuring secure tunnels and encrypted communication between endpoints. Tested and troubleshot connectivity issues across the simulated network.</p>
-      <div class="project-stack">
-        <span class="tag">Cisco Packet Tracer</span>
-        <span class="tag">VPN</span>
-        <span class="tag">Networking</span>
-      </div>
+  <div class="wrap">
+    <p class="section-label">// work</p>
+    <h2>Technical Projects</h2>
+    <div class="project-grid">
+      <article class="project-card project-wide" id="project-fyp">
+        <p class="project-tag">Final Year Project · Temasek Polytechnic · Team of 4</p>
+        <h3 class="project-title">Hybrid Intrusion Detection &amp; Prevention System</h3>
+        <p class="project-desc">A real-time intrusion detection system that captures live network traffic with Wireshark's tshark, groups packets into flows, and flags attacks by combining a signature rule engine with a Random Forest machine-learning model. A security operations (SOC) dashboard shows threats as they happen and can block an attacker's IP in the Windows firewall with one click. We tested it against real Nmap port scans and hping3 SYN floods launched from a Kali Linux VM.</p>
+        <div class="project-split">
+          <div>
+            <p class="project-subhead">The system</p>
+            <ul class="project-features">
+              <li><strong>Hybrid detection:</strong> rules and the ML model each give a verdict (Baseline / Moderate / Severe) and the more severe one wins.</li>
+              <li><strong>Behavioural features:</strong> 18 per-source features such as packet rate, timing, TCP flag ratios and ports targeted.</li>
+              <li><strong>Slow-attack detection:</strong> a rolling 30-second memory catches scans that stay under the per-window thresholds.</li>
+              <li><strong>Extras:</strong> threat-intel blocklists, email/Discord/Slack alerts, MITRE ATT&amp;CK mapping, and LSTM and SHAP model explanations.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="project-subhead">My part: PCAP analysis &amp; threat map</p>
+            <ul class="project-features">
+              <li><strong>Offline forensics:</strong> upload a packet capture (.pcap) and every flow is checked by a 14-rule signature engine (port, NULL and Xmas scans, DoS/DDoS, brute force, DNS tunnelling, malware ports and more) alongside an ML model.</li>
+              <li><strong>Threat scoring:</strong> a 0–100 score built from attack severity, traffic rate, behaviour, detection confidence, repeat-offender history (stored in SQLite) and critical-service ports like SSH and RDP, minus a false-positive reduction.</li>
+              <li><strong>Threat map:</strong> geolocates attacker IPs on a world map.</li>
+              <li><strong>Incident reports:</strong> generates a technical report and a plain-English management report, both exportable to Word.</li>
+              <li><strong>Reducing false alarms:</strong> tuned the rules after testing, e.g. a normal HTTPS burst to a Google server was being scored "Critical".</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">Wireshark / tshark</span><span class="tag">Scapy</span><span class="tag">scikit-learn</span>
+          <span class="tag">Streamlit</span><span class="tag">SQLite</span><span class="tag">Plotly</span><span class="tag">Kali Linux</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Unspeakable149/Major-Project-Hybrid-Intrusion-Detection-Using-Wireshark-Packet-Analysis-and-Behavioural-Modelling-" target="_blank" rel="noopener" class="btn btn-outline">View team repo on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" id="project-football">
+        <p class="project-tag">Side Project · Data &amp; Statistics</p>
+        <h3 class="project-title">Premier League Match Predictor 2026-27</h3>
+        <p class="project-desc">A statistical model and web app that predicts every Premier League match. Over 120 matches it picked the right result 47.5% of the time, matching the bookmakers' odds on both accuracy and probability error.</p>
+        <ul class="project-features">
+          <li><strong>The model:</strong> a Dixon-Coles model that rates each team's attack and defence from goals and expected goals (xG), weights recent matches more heavily, and starts from last season's ratings.</li>
+          <li><strong>Fair testing:</strong> each gameweek is predicted using only matches played before it, then compared against bookmaker odds as a baseline.</li>
+          <li><strong>The app:</strong> eight tabs covering predictions with plain-English "why this score?" reasons, upset alerts, an xG table, player stats from the official Fantasy Premier League data, and a model accuracy tracker.</li>
+          <li><strong>Live data:</strong> one button downloads the latest results, fixtures and player data and reruns the model.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SciPy</span><span class="tag">Streamlit</span><span class="tag">Plotly</span>
+        </div>
+      </article>
+      <article class="project-card" id="project-rsn">
+        <p class="project-tag">RSN Hackathon 2025 · 2nd of 32 teams · S$2,000</p>
+        <h3 class="project-title">Masters of the Seas — "A Day in the Navy"</h3>
+        <p class="project-desc">A multiplayer Roblox game, built with Team Primby, that changes how players see a Navy career. Many expect it to be rigid and monotonous; the game shows the teamwork, problem-solving and travel it actually involves.</p>
+        <ul class="project-features">
+          <li><strong>Story-driven start:</strong> each session opens with a short story video based on a real-life-inspired scenario, then players spawn aboard ship.</li>
+          <li><strong>Co-op missions:</strong> players work together through pirate attacks, ship malfunctions, search-and-rescue and humanitarian aid, mixing RPG, strategy and adventure.</li>
+          <li><strong>Real Navy roles:</strong> role-based gameplay mirrors actual Navy career paths, so every player has a distinct job.</li>
+          <li><strong>Rank progression:</strong> players climb real Navy ranks, earning higher pay, mastery badges and access to better ships.</li>
+          <li><strong>Shore leave:</strong> after a mission, players can explore the countries they've sailed to.</li>
+        </ul>
+        <p class="project-role"><span>My role</span> Coder: programmed the game's mechanics in Roblox Studio.</p>
+        <div class="project-stack">
+          <span class="tag">Roblox Studio</span><span class="tag">Luau</span><span class="tag">Game Design</span><span class="tag">Team of 5</span>
+        </div>
+        <div class="project-links">
+          <a href="https://canva.link/lvrrwcj939eq8bk" target="_blank" rel="noopener" class="btn btn-outline">View slides ↗</a>
+          <a href="https://youtu.be/Wm9KsTLDw6U" target="_blank" rel="noopener" class="btn btn-outline">Watch demo ↗</a>
+        </div>
+      </article>
+      <article class="project-card" id="project-scdf">
+        <p class="project-tag">SCDF x Dell Lifesavers Innovation Challenge 2025</p>
+        <h3 class="project-title">PulseOne — Community Emergency Response App</h3>
+        <p class="project-desc">Singapore faces rising risks from fires, medical emergencies and an ageing population, yet many residents are unprepared when a crisis hits. PulseOne is a community safety network for HDB blocks that turns residents into first responders until SCDF arrives.</p>
+        <ul class="project-features">
+          <li><strong>Live map triage:</strong> residents drop markers on a building map for injuries, hazards or help requests. Each marker carries location, severity, photos or notes, and a status (awaiting help, in progress, resolved), and escalates automatically if it isn't resolved in time.</li>
+          <li><strong>AR evacuation:</strong> arrows overlaid on the live camera view guide users to the nearest safe staircase and exit.</li>
+          <li><strong>AI first-aid assistant:</strong> snap a photo of an injury and get step-by-step treatment guidance.</li>
+          <li><strong>Gamified simulation mode:</strong> practise realistic emergency scenarios through AR and game-based drills to build confidence before a real one.</li>
+        </ul>
+        <p class="project-role"><span>My role</span> Software developer (frontend and backend).</p>
+        <div class="project-stack">
+          <span class="tag">Mobile App</span><span class="tag">AI</span><span class="tag">AR</span><span class="tag">Team of 5</span>
+        </div>
+        <div class="project-links">
+          <a href="https://canva.link/3dv8xp325wvt5jx" target="_blank" rel="noopener" class="btn btn-outline">View slides ↗</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -506,45 +694,50 @@
 
 <!-- SKILLS -->
 <section id="skills" class="fade-up">
-  <p class="section-label">// toolbox</p>
-  <h2>Skills</h2>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <p class="skill-group-label">Systems & Monitoring</p>
-      <div class="skill-items">
-        <span class="skill-item">Wazuh SIEM</span>
-        <span class="skill-item">Linux Admin</span>
-        <span class="skill-item">Log Analysis</span>
-        <span class="skill-item">Alert Triage</span>
-        <span class="skill-item">Bash</span>
+  <div class="wrap">
+    <p class="section-label">// toolbox</p>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div>
+        <p class="skill-group-label">Security &amp; Detection</p>
+        <div class="skill-items">
+          <span class="skill-item">Intrusion Detection</span><span class="skill-item">Packet / PCAP Analysis</span>
+          <span class="skill-item">Wireshark / tshark</span><span class="skill-item">Scapy</span><span class="skill-item">Nmap</span>
+          <span class="skill-item">hping3</span><span class="skill-item">Kali Linux</span><span class="skill-item">Threat Scoring</span>
+          <span class="skill-item">Log Analysis</span><span class="skill-item">Alert Triage</span><span class="skill-item">CTF Challenges</span>
+        </div>
       </div>
-    </div>
-    <div class="skill-group">
-      <p class="skill-group-label">Networking & Security</p>
-      <div class="skill-items">
-        <span class="skill-item">TCP/IP</span>
-        <span class="skill-item">VLANs</span>
-        <span class="skill-item">ACLs</span>
-        <span class="skill-item">Wireshark</span>
-        <span class="skill-item">Nmap</span>
-        <span class="skill-item">Cisco Packet Tracer</span>
+      <div>
+        <p class="skill-group-label">Endpoint &amp; IT Support</p>
+        <div class="skill-items">
+          <span class="skill-item">Microsoft Configuration Manager (SCCM)</span><span class="skill-item">Windows Troubleshooting</span>
+          <span class="skill-item">BitLocker</span><span class="skill-item">LAPS</span><span class="skill-item">Outlook / Microsoft 365</span>
+          <span class="skill-item">Service Desk Tickets</span><span class="skill-item">Power Automate</span><span class="skill-item">Linux Admin</span>
+        </div>
       </div>
-    </div>
-    <div class="skill-group">
-      <p class="skill-group-label">Languages</p>
-      <div class="skill-items">
-        <span class="skill-item">Python</span>
-        <span class="skill-item">JavaScript</span>
-        <span class="skill-item">PHP</span>
+      <div>
+        <p class="skill-group-label">Networking</p>
+        <div class="skill-items">
+          <span class="skill-item">TCP/IP</span><span class="skill-item">VLANs</span><span class="skill-item">ACLs</span>
+          <span class="skill-item">VPNs</span><span class="skill-item">LAN Fault Tracing</span><span class="skill-item">Cisco Packet Tracer</span>
+        </div>
       </div>
-    </div>
-    <div class="skill-group">
-      <p class="skill-group-label">Soft Skills</p>
-      <div class="skill-items">
-        <span class="skill-item">Structured Troubleshooting</span>
-        <span class="skill-item">Technical Documentation</span>
-        <span class="skill-item">Fast Self-learning</span>
-        <span class="skill-item">Composure Under Pressure</span>
+      <div>
+        <p class="skill-group-label">Programming &amp; Data</p>
+        <div class="skill-items">
+          <span class="skill-item">Python</span><span class="skill-item">pandas</span><span class="skill-item">NumPy</span>
+          <span class="skill-item">SciPy</span><span class="skill-item">scikit-learn</span><span class="skill-item">Streamlit</span>
+          <span class="skill-item">Plotly</span><span class="skill-item">SQLite</span><span class="skill-item">Bash</span>
+          <span class="skill-item">JavaScript</span><span class="skill-item">PHP</span><span class="skill-item">Luau (Roblox)</span>
+        </div>
+      </div>
+      <div class="skill-group-wide">
+        <p class="skill-group-label">Soft Skills</p>
+        <div class="skill-items">
+          <span class="skill-item">Structured Troubleshooting</span><span class="skill-item">Technical Documentation</span>
+          <span class="skill-item">Explaining Tech to Non-Technical Users</span><span class="skill-item">Teamwork in Hackathons</span>
+          <span class="skill-item">Fast Self-learning</span><span class="skill-item">Composure Under Pressure</span>
+        </div>
       </div>
     </div>
   </div>
@@ -554,20 +747,22 @@
 
 <!-- EDUCATION -->
 <section id="education" class="fade-up">
-  <p class="section-label">// background</p>
-  <h2>Education</h2>
-  <div class="edu-list">
-    <div class="edu-card">
-      <p class="edu-school">Temasek Polytechnic</p>
-      <p class="edu-degree">Diploma in Cybersecurity & Digital Forensics — Year 3</p>
-      <p class="edu-date">Apr 2024 – Apr 2027</p>
-      <p class="edu-note">Modules: Network Security, Server Administration, IT Auditing, Secure Coding, Ethical Hacking & Intrusion Prevention</p>
-    </div>
-    <div class="edu-card">
-      <p class="edu-school">Serangoon Secondary School</p>
-      <p class="edu-degree">GCE O-Levels</p>
-      <p class="edu-date">Jan 2020 – Dec 2023</p>
-      <p class="edu-note">Distinction in Science · Sengkang West Education Award — Top 15% most improved student in cohort</p>
+  <div class="wrap">
+    <p class="section-label">// background</p>
+    <h2>Education</h2>
+    <div class="edu-list">
+      <div class="edu-card">
+        <p class="edu-school">Temasek Polytechnic</p>
+        <p class="edu-degree">Diploma in Cybersecurity &amp; Digital Forensics — Final year (Year 3)</p>
+        <p class="edu-date">Apr 2024 – Apr 2027</p>
+        <p class="edu-note">Modules: Network Security, Server Administration, IT Auditing, Secure Coding, Ethical Hacking &amp; Intrusion Prevention</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-school">Serangoon Secondary School</p>
+        <p class="edu-degree">GCE O-Levels</p>
+        <p class="edu-date">Jan 2020 – Dec 2023</p>
+        <p class="edu-note">Distinction in Science · Sengkang West Education Award — Top 15% most improved student in cohort</p>
+      </div>
     </div>
   </div>
 </section>
@@ -576,44 +771,70 @@
 
 <!-- CONTACT -->
 <section id="contact" class="fade-up">
-  <p class="section-label">// reach out</p>
-  <h2>Contact</h2>
-  <div class="contact-grid">
-    <a href="mailto:ruiyangkoh47@gmail.com" class="contact-card">
-      <span class="contact-icon">✉</span>
-      <div>
-        <p class="contact-label">email</p>
-        <p class="contact-val">ruiyangkoh47@gmail.com</p>
-      </div>
-    </a>
-
-    <a href="https://www.linkedin.com/in/koh-rui-yang-ba0a11317/" target="_blank" class="contact-card">
-      <span class="contact-icon">💼</span>
-      <div>
-        <p class="contact-label">linkedin</p>
-        <p class="contact-val">koh-rui-yang</p>
-      </div>
-    </a>
-    <a href="https://tryhackme.com/p/ryryryryryryryry" target="_blank" class="contact-card">
-      <span class="contact-icon">🎯</span>
-      <div>
-        <p class="contact-label">tryhackme</p>
-        <p class="contact-val">ryryryryryryryry</p>
-      </div>
-    </a>
+  <div class="wrap">
+    <p class="section-label">// reach out</p>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <a href="mailto:ruiyangkoh47@gmail.com" class="contact-card">
+        <span class="contact-icon">✉</span>
+        <div><p class="contact-label">email</p><p class="contact-val">ruiyangkoh47@gmail.com</p></div>
+      </a>
+      <a href="https://www.linkedin.com/in/koh-rui-yang-ba0a11317/" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-icon">💼</span>
+        <div><p class="contact-label">linkedin</p><p class="contact-val">View profile →</p></div>
+      </a>
+      <a href="https://tryhackme.com/p/ryryryryryryryry" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-icon">🎯</span>
+        <div><p class="contact-label">tryhackme</p><p class="contact-val">View profile →</p></div>
+      </a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <p>Koh Rui Yang · Temasek Polytechnic · Cybersecurity & Digital Forensics</p>
+  <p>Koh Rui Yang · Temasek Polytechnic · Cybersecurity &amp; Digital Forensics</p>
 </footer>
+
+<!-- LIGHTBOX -->
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+  <button type="button" aria-label="Close">×</button>
+  <img src="" alt="">
+</dialog>
 
 <script>
   // Scroll fade-in
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); } });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Lightbox for certificate / badge images
+  const dlg = document.getElementById('lightbox');
+  const dlgImg = dlg.querySelector('img');
+  function openLightbox(src, alt) {
+    dlgImg.src = src;
+    dlgImg.alt = alt || '';
+    dlg.showModal();
+  }
+  dlg.querySelector('button').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    const open = () => openLightbox(el.dataset.lightbox, el.alt || el.querySelector('img')?.alt || el.getAttribute('aria-label'));
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
 </script>
 </body>
 </html>
